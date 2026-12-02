@@ -301,7 +301,8 @@
   // Open WhatsApp with a ready-written message (new tab; same tab if the browser blocks pop-ups)
   function openWA(msg) {
     var url = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg);
-    if (!window.open(url, '_blank', 'noopener')) window.location.href = url;
+    var w = window.open(url, '_blank');   // no 'noopener' here: it makes open() return null and would trigger the fallback too
+    if (w) { w.opener = null; } else { window.location.href = url; }
   }
 
   // Backup copy by email (formsubmit.co). Fire-and-forget: never blocks or breaks the WhatsApp redirect.
@@ -313,8 +314,10 @@
         method: 'POST', keepalive: true,
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify(data)
-      }).catch(function () {});
-    } catch (err) { /* ignore: WhatsApp is the primary channel */ }
+      }).then(function (r) { return r.json(); })
+        .then(function (j) { console.log('[email backup]', j.success === 'true' || j.success === true ? 'sent' : 'NOT sent: ' + (j.message || JSON.stringify(j))); })
+        .catch(function (e) { console.warn('[email backup] request failed:', e && e.message ? e.message : e); });
+    } catch (err) { console.warn('[email backup] error', err); }
   }
 
   // Enquiry form -> WhatsApp (+ email backup)
