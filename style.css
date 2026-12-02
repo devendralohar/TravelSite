@@ -176,3 +176,31 @@ details p{color:var(--muted);margin:10px 0 0}
 .totop.show{opacity:1;pointer-events:auto}
 @media(max-width:760px){.stats .wrap{grid-template-columns:1fr 1fr;row-gap:16px}.nav-btn{display:none}.fb-grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
+
+/* ---- train info tools ---- */
+.narrow2{max-width:860px}
+.h1s{font-size:clamp(1.7rem,4.5vw,2.4rem);margin:0 0 .2em;text-align:center}
+.dim{color:var(--muted)}
+.demo{background:#fff3bf;border:2px solid #f59f00;color:#5f3b00;padding:12px 16px;border-radius:12px;margin:0 0 18px;text-align:center}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:2px solid #dee2e6;margin-bottom:18px}
+.tabs button{border:0;background:none;padding:10px 16px;font:600 .95rem inherit;font-family:inherit;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px}
+.tabs button[aria-selected=true]{color:var(--brand);border-bottom-color:var(--accent)}
+.tabs button:focus-visible{outline:2px solid var(--brand)}
+.panel[hidden]{display:none}
+.tf{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;background:var(--alt);padding:16px;border-radius:var(--r)}
+.tf label{display:grid;gap:4px;font-weight:600;font-size:.85rem;flex:1;min-width:140px}
+.tf input,.tf select{padding:11px;border:1px solid #ced4da;border-radius:10px;font:inherit;width:100%;background:#fff}
+.tf .btn{flex:none}
+.tf .btn:disabled{opacity:.6;cursor:wait}
+.result{margin-top:18px}
+.result.err{color:#c92a2a;font-weight:600}
+.result h3{margin:0 0 6px}
+.tbl{overflow-x:auto}
+.tbl table{width:100%;border-collapse:collapse;font-size:.92rem}
+.tbl th,.tbl td{padding:10px 12px;border-bottom:1px solid #e9ecef;text-align:left;white-space:nowrap}
+.tbl th{background:#f8f9fa;font-size:.8rem;text-transform:uppercase;letter-spacing:.03em;color:var(--muted)}
+.badge{display:inline-block;padding:3px 10px;border-radius:999px;font-weight:700;font-size:.82rem}
+.b-ok{background:#d3f9d8;color:#1b6b2a}.b-rac{background:#fff3bf;color:#7a5200}.b-wait{background:#ffe8cc;color:#9c4a00}.b-no{background:#ffe3e3;color:#a61e1e}
+.book-cta{margin:30px 0 14px;text-align:center;background:#fff4e0;border-radius:var(--r);padding:18px}
+.book-cta p{margin:0 0 10px}
+.wa-btn{background:#25d366}

@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Train Info: PNR Status, Live Train Running, Seat Availability | Nivhim Solution</title>
+<meta name="description" content="Check PNR status, find trains between stations, see live running status and seat availability. Need a ticket? Nivhim Solution books train and Tatkal tickets for you.">
+<link rel="canonical" href="https://www.example.com/trains.html">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0b7285">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="index.html" aria-label="Nivhim Solution home">
+      <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#f08c00"/><path d="M6 20c6-9 14-9 20-2-6-3-13-2-20 2z" fill="#fff"/></svg>
+      Nivhim<span>Solution</span>
+    </a>
+    <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Toggle menu">
+    <label for="nav-toggle" class="burger" aria-hidden="true"><i></i></label>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html#services">Services</a>
+      <a href="trains.html" aria-current="page">Train info</a>
+      <a href="index.html#tatkal">Tatkal</a>
+      <a href="index.html#faq">FAQ</a>
+      <a class="btn btn-sm" href="index.html#book">Book now</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="section tools">
+    <div class="wrap narrow2">
+      <h1 class="h1s">Train information</h1>
+      <p class="sub">Check status and timings. To book a ticket, send us the details and we handle the booking.</p>
+
+      <div id="demoBanner" class="demo" hidden>
+        <b>DEMO DATA.</b> This is sample data, not real train information. It appears because the live data service is not connected yet.
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Train tools">
+        <button role="tab" aria-selected="true"  aria-controls="p-pnr"   id="t-pnr"   type="button">PNR status</button>
+        <button role="tab" aria-selected="false" aria-controls="p-search" id="t-search" type="button">Trains between stations</button>
+        <button role="tab" aria-selected="false" aria-controls="p-live"  id="t-live"  type="button">Live running</button>
+        <button role="tab" aria-selected="false" aria-controls="p-avail" id="t-avail" type="button">Seat availability</button>
+      </div>
+
+      <!-- PNR -->
+      <div class="panel" id="p-pnr" role="tabpanel" aria-labelledby="t-pnr">
+        <form class="tf" data-action="pnr">
+          <label>PNR number<input name="pnr" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" required placeholder="10-digit PNR" autocomplete="off"></label>
+          <button class="btn" type="submit">Check PNR</button>
+        </form>
+        <div class="result" aria-live="polite"></div>
+      </div>
+
+      <!-- Search -->
+      <div class="panel" id="p-search" role="tabpanel" aria-labelledby="t-search" hidden>
+        <form class="tf" data-action="search">
+          <label>From (station code)<input name="from" required pattern="[A-Za-z]{2,5}" maxlength="5" placeholder="e.g. PUNE" style="text-transform:uppercase"></label>
+          <label>To (station code)<input name="to" required pattern="[A-Za-z]{2,5}" maxlength="5" placeholder="e.g. NDLS" style="text-transform:uppercase"></label>
+          <label>Date<input name="date" type="date" required></label>
+          <button class="btn" type="submit">Find trains</button>
+        </form>
+        <div class="result" aria-live="polite"></div>
+      </div>
+
+      <!-- Live -->
+      <div class="panel" id="p-live" role="tabpanel" aria-labelledby="t-live" hidden>
+        <form class="tf" data-action="live">
+          <label>Train number<input name="train" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" required placeholder="5-digit train no." autocomplete="off"></label>
+          <label>Start date<input name="date" type="date" required></label>
+          <button class="btn" type="submit">Track train</button>
+        </form>
+        <div class="result" aria-live="polite"></div>
+      </div>
+
+      <!-- Availability -->
+      <div class="panel" id="p-avail" role="tabpanel" aria-labelledby="t-avail" hidden>
+        <form class="tf" data-action="avail">
+          <label>Train number<input name="train" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" required placeholder="5-digit train no." autocomplete="off"></label>
+          <label>From<input name="from" required pattern="[A-Za-z]{2,5}" maxlength="5" placeholder="e.g. PUNE" style="text-transform:uppercase"></label>
+          <label>To<input name="to" required pattern="[A-Za-z]{2,5}" maxlength="5" placeholder="e.g. NDLS" style="text-transform:uppercase"></label>
+          <label>Class
+            <select name="cls"><option>SL</option><option>3A</option><option>2A</option><option>1A</option><option>CC</option><option>2S</option></select>
+          </label>
+          <label>Date<input name="date" type="date" required></label>
+          <button class="btn" type="submit">Check seats</button>
+        </form>
+        <div class="result" aria-live="polite"></div>
+      </div>
+
+      <div class="book-cta">
+        <p><b>Want us to book it?</b> Tell us the train, date, class and passengers.</p>
+        <a class="btn wa-btn" id="waBook" href="https://wa.me/916358847488?text=Hi%2C%20I%20want%20to%20book%20a%20train%20ticket" rel="noopener">Book on WhatsApp</a>
+      </div>
+      <p class="small dim">Train timings and status come from a third-party data service and may be delayed or incorrect. Always confirm on the official IRCTC or NTES channels before travelling. Nivhim Solution is not affiliated with Indian Railways or IRCTC.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p><b>Nivhim Solution</b> · B-502 Dev Ganesh, Near Chenpur Crossing, Ahmedabad 382481 · <a href="tel:+916358847488">+91 63588 47488</a> · <a href="mailto:nivhimsolution@gmail.com">nivhimsolution@gmail.com</a></p>
+    <p class="small">© <span id="yr">2026</span> Nivhim Solution. An independent booking agent, not affiliated with IRCTC, any airline or bus operator.</p>
+  </div>
+</footer>
+
+<script src="trains.js"></script>
+</body>
+</html>
