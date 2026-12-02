@@ -304,10 +304,24 @@
     if (!window.open(url, '_blank', 'noopener')) window.location.href = url;
   }
 
-  // Enquiry form -> WhatsApp
-  $('book').addEventListener('submit', function (e) {
+  // Backup copy by email (formsubmit.co). Fire-and-forget: never blocks or breaks the WhatsApp redirect.
+  function emailBackup(form, subject) {
+    try {
+      var data = Object.fromEntries(new FormData(form));
+      data._subject = subject; data._template = 'table'; data._captcha = 'false';
+      fetch('https://formsubmit.co/ajax/nivhimsolution@gmail.com', {
+        method: 'POST', keepalive: true,
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(data)
+      }).catch(function () {});
+    } catch (err) { /* ignore: WhatsApp is the primary channel */ }
+  }
+
+  // Enquiry form -> WhatsApp (+ email backup)
+    $('book').addEventListener('submit', function (e) {
     e.preventDefault();
     var s = service();
+    emailBackup($('book'), 'New ' + s + ' ticket enquiry');
     openWA('Hi, I want to book a ' + s + ' ticket.\n' +
       (s === 'Hotel' ? 'City: ' + $('from').value : 'From: ' + $('from').value + '\nTo: ' + $('to').value) +
       '\nDate: ' + $('date').value + '\nPassengers: ' + $('pax').value +
@@ -387,6 +401,7 @@
     var out = $('fbMsg'), rating = fb.querySelector('input[name=rating]:checked');
     if (!rating) { out.className = 'fb-msg err'; out.textContent = 'Please pick a star rating.'; return; }
     var n = +rating.value;
+    emailBackup(fb, 'New customer feedback (' + n + '/5)');
     openWA('Customer feedback\nRating: ' + '★'.repeat(n) + '☆'.repeat(5 - n) + ' (' + n + '/5)\nService: ' + fb.elements.service.value +
       '\nName: ' + fb.elements.name.value + '\nFeedback: ' + msg.value);
     out.className = 'fb-msg ok'; out.textContent = 'Thank you! WhatsApp has opened. Please press Send to share your feedback.';
