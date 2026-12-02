@@ -96,9 +96,7 @@
       <p class="lead">Tell us where and when. We find the best option, book it and send your ticket on WhatsApp.</p>
 
       <!-- Search-style enquiry box -->
-      <form id="book" class="search" action="https://formsubmit.co/nivhimsolution@gmail.com" method="POST">
-        <input type="hidden" name="_subject" value="New ticket enquiry">
-        <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <form id="book" class="search">
         <fieldset class="chips">
           <legend class="sr">Service</legend>
           <label><input type="radio" name="service" value="Train" checked><span>🚆 Train</span></label>
@@ -116,10 +114,9 @@
           <label><span>Name</span><input name="name" id="name" autocomplete="name"></label>
         </div>
         <div class="actions">
-          <button class="btn wa-btn" type="button" id="sendWa">Send on WhatsApp</button>
-          <button class="btn btn-outline" type="submit">Send enquiry</button>
+          <button class="btn wa-btn" type="submit">Send on WhatsApp</button>
         </div>
-        <p class="note">We reply with availability and price. Service fee is quoted upfront.</p>
+        <p class="note">Opens WhatsApp with your details ready to send. We reply with availability and price.</p>
       </form>
 
       <ul class="trust">
@@ -221,9 +218,7 @@
 
       <div class="feedback">
         <h3>Booked with us? Share your feedback</h3>
-        <form id="fb" action="https://formsubmit.co/ajax/nivhimsolution@gmail.com" method="POST">
-          <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <input type="hidden" name="_subject" value="New customer feedback">
+        <form id="fb">
           <fieldset class="rate">
             <legend>Your rating</legend>
             <input type="radio" name="rating" id="r5" value="5"><label for="r5" title="Excellent">★</label>
@@ -240,7 +235,7 @@
           </div>
           <label>Your feedback<textarea name="message" rows="3" maxlength="400" required placeholder="Tell us about your experience"></textarea></label>
           <small class="count-note"><span id="fbLen">0</span>/400</small>
-          <button class="btn" type="submit" id="fbBtn">Submit feedback</button>
+          <button class="btn" type="submit">Submit feedback</button>
           <p class="fb-msg" id="fbMsg" role="status"></p>
         </form>
       </div>
@@ -303,16 +298,20 @@
     a.addEventListener('click', function () { $('nav-toggle').checked = false; });
   });
 
-  // Build a ready-to-send WhatsApp message from the form
-  $('sendWa').addEventListener('click', function () {
-    var f = $('book');
-    if (!f.reportValidity()) return;
+  // Open WhatsApp with a ready-written message (new tab; same tab if the browser blocks pop-ups)
+  function openWA(msg) {
+    var url = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg);
+    if (!window.open(url, '_blank', 'noopener')) window.location.href = url;
+  }
+
+  // Enquiry form -> WhatsApp
+  $('book').addEventListener('submit', function (e) {
+    e.preventDefault();
     var s = service();
-    var msg = 'Hi, I want to book a ' + s + ' ticket.\n' +
+    openWA('Hi, I want to book a ' + s + ' ticket.\n' +
       (s === 'Hotel' ? 'City: ' + $('from').value : 'From: ' + $('from').value + '\nTo: ' + $('to').value) +
       '\nDate: ' + $('date').value + '\nPassengers: ' + $('pax').value +
-      '\nName: ' + $('name').value + '\nPhone: ' + $('phone').value;
-    window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+      '\nName: ' + $('name').value + '\nPhone: ' + $('phone').value);
   });
 
   // ---- interactive extras ----
@@ -380,19 +379,18 @@
   ['mouseleave', 'focusout'].forEach(function (ev) { $('slider').addEventListener(ev, startAuto); });
   go(0); startAuto();
 
-  // Feedback form: live counter + submit without leaving the page
+  // Feedback form: live counter, then send through WhatsApp
   var fb = $('fb'), msg = fb.elements.message;
   msg.addEventListener('input', function () { $('fbLen').textContent = msg.value.length; });
   fb.addEventListener('submit', function (e) {
     e.preventDefault();
-    var out = $('fbMsg'), btn = $('fbBtn');
-    if (!fb.querySelector('input[name=rating]:checked')) { out.className = 'fb-msg err'; out.textContent = 'Please pick a star rating.'; return; }
-    btn.disabled = true; btn.textContent = 'Sending…';
-    fetch(fb.action, { method: 'POST', headers: { 'Accept': 'application/json' }, body: new FormData(fb) })
-      .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
-      .then(function () { out.className = 'fb-msg ok'; out.textContent = 'Thank you! Your feedback has been sent.'; fb.reset(); $('fbLen').textContent = '0'; })
-      .catch(function () { out.className = 'fb-msg err'; out.textContent = 'Could not send right now. Please WhatsApp us on +91 63588 47488.'; })
-      .then(function () { btn.disabled = false; btn.textContent = 'Submit feedback'; });
+    var out = $('fbMsg'), rating = fb.querySelector('input[name=rating]:checked');
+    if (!rating) { out.className = 'fb-msg err'; out.textContent = 'Please pick a star rating.'; return; }
+    var n = +rating.value;
+    openWA('Customer feedback\nRating: ' + '★'.repeat(n) + '☆'.repeat(5 - n) + ' (' + n + '/5)\nService: ' + fb.elements.service.value +
+      '\nName: ' + fb.elements.name.value + '\nFeedback: ' + msg.value);
+    out.className = 'fb-msg ok'; out.textContent = 'Thank you! WhatsApp has opened. Please press Send to share your feedback.';
+    fb.reset(); $('fbLen').textContent = '0';
   });
 
   // Back to top
